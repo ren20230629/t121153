@@ -34,7 +34,7 @@ MANUAL = {   # 自動で決められない名前(旧名 → 新名)
  "SP61-90782_A-EDFA_PP-XFP.pdf": "A-EDFA_PP-XFP_標準仕様書_SP61-90782.pdf",
  "Specification_for_AC Power Cord_HC-PC200V-C14_SP61-90517C.pdf": "ACコード(HC-PC200V-C14)_標準仕様書_SP61-90517C.pdf",
  "Hardware_manual_for_OPL_TD61-4646F.pdf": "OPLシリーズ_ハードウェアマニュアル_TD61-4646F.pdf",
- "Transceiver_list_for_Transport_Products_TD61-3449F[1].pdf": "適合トランシーバ対応表(GMX・GMC・XGMC)_TD61-3449F.pdf",
+ "Transceiver_list_for_Transport_Products_TD61-3449F[1].pdf": "適合トランシーバ対応表_TD61-3449F.pdf",
  # 受領資料
  "H-10T-SFP+_SP61-90857.pdf": "H-10T-SFP+_標準仕様書_SP61-90857.pdf", "H-LR-SFP+A_SP61-90671A.pdf": "H-LR-SFP+A_標準仕様書_SP61-90671A.pdf",
  "H-LR-SFP+I_SP61-90672.pdf": "H-LR-SFP+I_標準仕様書_SP61-90672.pdf", "H-SR-SFP+A_SP61-90770A.pdf": "H-SR-SFP+A_標準仕様書_SP61-90770A.pdf",
