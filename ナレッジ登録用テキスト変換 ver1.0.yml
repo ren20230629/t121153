@@ -1,0 +1,344 @@
+app:
+  description: 'PDF 資料を、ナレッジ登録用の出典タグ付きテキスト(【出典: 元ファイル名 | ページ】+本文)に変換する。ページの境目は本文中のページ番号から推定する(推定できない資料はページなし)'
+  icon: 📄
+  icon_background: '#E0F2FE'
+  icon_type: emoji
+  mode: workflow
+  name: ナレッジ登録用テキスト変換 ver1.0
+  use_icon_as_answer_icon: false
+dependencies: []
+kind: app
+version: 0.6.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        attachment_image_file_size_limit: 2
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 500
+        file_upload_limit: 20
+        image_file_batch_limit: 10
+        image_file_size_limit: 10
+        single_chunk_attachment_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  rag_pipeline_variables: []
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: document-extractor
+      id: 3001-source-3002-target
+      source: '3001'
+      sourceHandle: source
+      target: '3002'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: document-extractor
+        targetType: code
+      id: 3002-source-3003-target
+      source: '3002'
+      sourceHandle: source
+      target: '3003'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: end
+      id: 3003-source-3004-target
+      source: '3003'
+      sourceHandle: source
+      target: '3004'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        title: 開始(資料ファイル入力)
+        type: start
+        variables:
+        - allowed_file_extensions: []
+          allowed_file_types:
+          - document
+          allowed_file_upload_methods:
+          - local_file
+          - remote_url
+          default: ''
+          hint: ''
+          label: 変換する資料(PDF)
+          options: []
+          placeholder: ''
+          required: true
+          type: file
+          variable: file
+        - default: ''
+          hint: 省略時はアップロードしたファイル名
+          label: 出典に書く元ファイル名
+          max_length: 200
+          options: []
+          placeholder: '例: Specification_for_XGMC-2016_SP61-90366AH.pdf'
+          required: false
+          type: text-input
+          variable: source_name
+        - default: 先頭
+          hint: 各ページのページ番号(2/4 など)がページの上にあれば「先頭」、下にあれば「末尾」
+          label: ページ番号の位置
+          options:
+          - 先頭
+          - 末尾
+          placeholder: ''
+          required: true
+          type: select
+          variable: marker_pos
+        - default: ''
+          hint: 表紙など、ページ番号が印刷されていない先頭ページの数。省略時は自動(本文があれば 1)
+          label: 番号のない先頭ページ数
+          max_length: 4
+          options: []
+          placeholder: '例: 2'
+          required: false
+          type: text-input
+          variable: front_pages
+        selected: false
+        desc: ''
+      height: 168
+      id: '3001'
+      position:
+        x: 40
+        y: 300
+      positionAbsolute:
+        x: 40
+        y: 300
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        title: テキスト抽出
+        type: document-extractor
+        is_array_file: false
+        variable_selector:
+        - '3001'
+        - file
+        desc: PDF から文字を取り出す(Dify 標準ノード)
+        selected: false
+      height: 92
+      id: '3002'
+      position:
+        x: 340
+        y: 300
+      positionAbsolute:
+        x: 340
+        y: 300
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        title: ページ分割・出典タグ付け
+        type: code
+        code_language: python3
+        code: "import re\n\n# ============================================================\n# ページ分割・出典タグ付け(Dify コードノード)\n#   入力 : text(テキスト抽出ノードの出力) / file_name(アップロードしたファイル名) / source_name(出典に書く元ファイル名。省略可)\n#          marker_pos(ページ番号の位置: 先頭 / 末尾) / front_pages(番号のない先頭ページ数。省略時は自動)\n#   出力 : summary(変換結果の要約と注意) / text_01〜text_10(ナレッジ登録用テキスト。1つ 75,000 字以下)\n# テキスト抽出ノードは PDF の全ページを区切りなしで連結して返すため、ページの境目は本文中のページ番号\n# (「2/4」「- 12 -」「Page 12」など)が 1 ずつ増える並びを探して推定する。推定できない資料はページなしのブロックにする。\n# ============================================================\n\nBLOCK_MAX = 700        # 1ブロックの最大文字数(超えるページは「(続きn)」に分ける)\nPART_MAX = 75000       # 出力1つあたりの最大文字数(Dify のコードノードの文字列上限 80,000 字に収める)\nPART_COUNT = 10\nTOC_NOTE = \"(目次ページのため本文なし)\"\n\n# ページ番号の書き方の候補。(名前, 番号 n のページ番号に一致する正規表現を作る関数)\n# テキスト抽出では前のページの最終行とページ番号がつながる(例:「85」+「3/4」→「853/4」)ため、番号の直前の文字は問わない\n# 番号がページ先頭にある資料は、番号の後ろが改行になる。ページ末尾にある資料は、番号の後ろに次のページの先頭行がつながるので改行を求めない\nEOL = r\"[ \\t]*(?=\\n|$)\"\nPATTERNS = [\n    (\"n/N 形式\", lambda n, total,\
+          \ eol: r\"%d\\s*/\\s*%s(?!\\d)%s\" % (n, total, eol)),\n    (\"- n - 形式\", lambda n, total, eol: r\"[-‐–—―]\\s*%d\\s*[-‐–—―]%s\" % (n, eol)),\n    (\"Page n 形式\", lambda n, total, eol: r\"(?i:page)\\s*%d(?!\\d)\" % n),\n    (\"n ページ形式\", lambda n, total, eol: r\"(?<!\\d)%d\\s*ページ%s\" % (n, eol)),\n]\n\n\ndef find_run(text, name, make, at_end):\n    \"\"\"ページ番号が 1 から 1 ずつ増える並びを前から順に探す。戻り値: [(番号, 開始位置, 終了位置), ...]\"\"\"\n    total = \"\"\n    if name.startswith(\"n/N\"):\n        # 総ページ数 N は、行末にある「数字/数字」で最も多い分母とする(本文中の分数などを除く)\n        totals = {}\n        for m in re.finditer(r\"\\d\\s*/\\s*(\\d{1,4})\" + (r\"(?!\\d)\" if at_end else EOL), text):\n            totals[m.group(1)] = totals.get(m.group(1), 0) + 1\n        if not totals:\n            return []\n        total = max(totals, key=lambda k: totals[k])\n    run, pos, n = [], 0, 1\n    while n <= (int(total) if total else 9999):\n        m = re.compile(make(n, total, \"\" if at_end else EOL)).search(text, pos)\n        if not\
+          \ m:\n            break\n        run.append((n, m.start(), m.end()))\n        pos, n = m.end(), n + 1\n    return run\n\n\ndef is_toc(body):\n    return len(re.findall(r\"[・.·…‥]{8,}\", body)) >= 2 or len(re.findall(r\"\\.{4,}\\s*\\d\", body)) >= 3\n\n\ndef split_long(body):\n    \"\"\"長いページを行の区切りで BLOCK_MAX 字以下に分ける\"\"\"\n    out, cur = [], \"\"\n    for line in body.split(\"\\n\"):\n        while len(line) > BLOCK_MAX:\n            if cur:\n                out.append(cur)\n                cur = \"\"\n            out.append(line[:BLOCK_MAX])\n            line = line[BLOCK_MAX:]\n        if cur and len(cur) + 1 + len(line) > BLOCK_MAX:\n            out.append(cur)\n            cur = line\n        else:\n            cur = (cur + \"\\n\" + line) if cur else line\n    if cur.strip():\n        out.append(cur)\n    return out\n\n\ndef clean(body):\n    body = re.sub(r\"[ \\t]+\\n\", \"\\n\", body)\n    body = re.sub(r\"\\n{2,}\", \"\\n\", body)   # ブロック内に空行を残さない(空行はブロックの区切りに使う)\n  \
+          \  return body.strip()\n\n\ndef main(text: str, file_name: str, source_name: str, marker_pos: str, front_pages: str) -> dict:\n    src = (source_name or \"\").strip() or (file_name or \"\").strip() or \"(資料名未指定)\"\n    t = (text or \"\").replace(\"\\r\\n\", \"\\n\").replace(\"\\r\", \"\\n\")\n    notes = []\n    if not t.strip():\n        out = {\"summary\": \"テキストを抽出できませんでした。画像だけの PDF(スキャン)は変換できません。\"}\n        out.update({\"text_%02d\" % (i + 1): \"\" for i in range(PART_COUNT)})\n        return out\n\n    # ---- 1. ページの境目を推定する ----\n    best_name, best = \"\", []\n    at_end = \"末尾\" in (marker_pos or \"\")\n    for name, make in PATTERNS:\n        run = find_run(t, name, make, at_end)\n        if len(run) > len(best):\n            best_name, best = name, run\n    pages = []   # [(ページ表記, 本文)]\n    if len(best) >= 2:\n        cuts = [e if at_end else s for _, s, e in best]\n        head = t[:cuts[0]]\n        try:\n            front = int(str(front_pages).strip()) if str(front_pages\
+          \ or \"\").strip() else None\n        except ValueError:\n            front = None\n        if at_end:\n            # 番号がページ末尾: 1 つ目の番号までが 1 ページ目\n            front = front or 0\n            segs = [head] + [t[cuts[i]:cuts[i + 1]] for i in range(len(cuts) - 1)]\n            rest = t[cuts[-1]:]\n            for i, seg in enumerate(segs):\n                pages.append((\"%dページ\" % (i + 1 + front), seg))\n            if rest.strip():\n                pages.append((\"%dページ\" % (len(segs) + 1 + front), rest))\n                notes.append(\"最後のページ番号より後ろに本文があります。裏表紙などとして 1 ページ分に数えました。\")\n        else:\n            # 番号がページ先頭: 1 つ目の番号より前は、番号のない表紙など\n            if front is None:\n                front = 1 if head.strip() else 0\n            if head.strip():\n                pages.append((\"1ページ\" if front <= 1 else \"1〜%dページ\" % front, head))\n            for i in range(len(cuts)):\n                seg = t[cuts[i]:cuts[i + 1]] if i + 1 < len(cuts) else t[cuts[i]:]\n                pages.append((\"\
+          %dページ\" % (i + 1 + front), seg))\n            if front > 1:\n                notes.append(\"番号のない先頭 %d ページは境目が分からないため、1 つのブロックにまとめました。\" % front)\n        notes.insert(0, \"ページ番号の推定: %s の並びを %d ページ分検出しました(番号の位置: %s)。\" % (best_name, len(best), \"末尾\" if at_end else \"先頭\"))\n        notes.append(\"出典のページは PDF の通し番号(表紙を 1 ページ目)として付けています。原本と数ページを見比べて確認してください。\")\n    else:\n        pages.append((\"\", t))\n        notes.append(\"ページ番号の並びを検出できませんでした。出典タグにページを付けていません(資料名のみ)。\")\n\n    # ---- 2. ブロックにして出典タグを付ける ----\n    blocks, toc = [], 0\n    for label, body in pages:\n        body = clean(body)\n        if not body:\n            continue\n        if label and is_toc(body):\n            body = TOC_NOTE\n            toc += 1\n        for k, piece in enumerate(split_long(body), 1):\n            if label:\n                tag = \"【出典: %s | %s%s】\" % (src, label, \"\" if k == 1 else \"(続き%d)\" % k)\n            else:\n                tag = \"【出典: %s】\" % src\n            blocks.append(tag\
+          \ + \"\\n\" + piece)\n    if toc:\n        notes.append(\"目次と判定した %d ページは本文を「%s」に置き換えました。\" % (toc, TOC_NOTE))\n\n    # ---- 3. 75,000 字ごとに出力を分ける(ブロックの途中では切らない) ----\n    parts, cur = [], \"\"\n    for b in blocks:\n        if cur and len(cur) + 2 + len(b) > PART_MAX:\n            parts.append(cur)\n            cur = b\n        else:\n            cur = (cur + \"\\n\\n\" + b) if cur else b\n    if cur:\n        parts.append(cur)\n    if len(parts) > PART_COUNT:\n        notes.append(\"出力が %d 個を超えたため、後ろの %d 個分は出力していません。PDF を分けて実行してください。\" % (PART_COUNT, len(parts) - PART_COUNT))\n        parts = parts[:PART_COUNT]\n    head = \"資料名: %s / ブロック数: %d / 出力: text_01〜text_%02d(合計 %d 字)\" % (src, len(blocks), len(parts), sum(len(p) for p in parts))\n    out = {\"summary\": head + \"\\n\" + \"\\n\".join(\"・\" + n for n in notes)}\n    for i in range(PART_COUNT):\n        out[\"text_%02d\" % (i + 1)] = parts[i] if i < len(parts) else \"\"\n    return out\n"
+        outputs:
+          summary:
+            children: null
+            type: string
+          text_01:
+            children: null
+            type: string
+          text_02:
+            children: null
+            type: string
+          text_03:
+            children: null
+            type: string
+          text_04:
+            children: null
+            type: string
+          text_05:
+            children: null
+            type: string
+          text_06:
+            children: null
+            type: string
+          text_07:
+            children: null
+            type: string
+          text_08:
+            children: null
+            type: string
+          text_09:
+            children: null
+            type: string
+          text_10:
+            children: null
+            type: string
+        desc: 'ページ番号の並びからページの境目を推定し、ブロックごとに【出典: 元ファイル名 | ページ】を付ける'
+        variables:
+        - value_selector:
+          - '3002'
+          - text
+          variable: text
+        - value_selector:
+          - '3001'
+          - file
+          - name
+          variable: file_name
+        - value_selector:
+          - '3001'
+          - source_name
+          variable: source_name
+        - value_selector:
+          - '3001'
+          - marker_pos
+          variable: marker_pos
+        - value_selector:
+          - '3001'
+          - front_pages
+          variable: front_pages
+        selected: false
+      height: 90
+      id: '3003'
+      position:
+        x: 640
+        y: 300
+      positionAbsolute:
+        x: 640
+        y: 300
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        title: 出力
+        type: end
+        outputs:
+        - value_selector:
+          - '3003'
+          - summary
+          value_type: string
+          variable: summary
+        - value_selector:
+          - '3003'
+          - text_01
+          value_type: string
+          variable: text_01
+        - value_selector:
+          - '3003'
+          - text_02
+          value_type: string
+          variable: text_02
+        - value_selector:
+          - '3003'
+          - text_03
+          value_type: string
+          variable: text_03
+        - value_selector:
+          - '3003'
+          - text_04
+          value_type: string
+          variable: text_04
+        - value_selector:
+          - '3003'
+          - text_05
+          value_type: string
+          variable: text_05
+        - value_selector:
+          - '3003'
+          - text_06
+          value_type: string
+          variable: text_06
+        - value_selector:
+          - '3003'
+          - text_07
+          value_type: string
+          variable: text_07
+        - value_selector:
+          - '3003'
+          - text_08
+          value_type: string
+          variable: text_08
+        - value_selector:
+          - '3003'
+          - text_09
+          value_type: string
+          variable: text_09
+        - value_selector:
+          - '3003'
+          - text_10
+          value_type: string
+          variable: text_10
+        selected: false
+        desc: ''
+      height: 400
+      id: '3004'
+      position:
+        x: 940
+        y: 300
+      positionAbsolute:
+        x: 940
+        y: 300
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    viewport:
+      x: 0
+      y: 0
+      zoom: 0.8
