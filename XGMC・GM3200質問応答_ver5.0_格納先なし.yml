@@ -1,0 +1,611 @@
+app:
+  description: 'XGMC・GMC・CGMC(アプレシア)/GM3200・GM100(NEC)・光モジュールの登録資料に基づき、出典付きで質問に回答する社内Q&Aアプリ(ver5.0: 質問を弾かない版。型番の確認・聞き返し・用途外の判定をやめ、あいまいな質問にも資料から分かる範囲で答える)'
+  icon: 📗
+  icon_background: '#E4FBCC'
+  icon_type: emoji
+  mode: advanced-chat
+  name: XGMC・GM3200 質問応答 ver5.0(格納先なし)
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/openai_api_compatible:0.0.22@88c295aff1ea52ea6ab56e3869ee37702d91f7b678c547254cf2b48271c8e81f
+    version: null
+kind: app
+version: 0.7.0
+workflow:
+  conversation_variables:
+  - description: 直前の話題の型番(「この機器」などの確認に使用)
+    id: ae7d356f-066f-5605-bd08-170576b70130
+    name: last_model
+    selector:
+    - conversation
+    - last_model
+    value: ''
+    value_type: string
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        attachment_image_file_size_limit: 2
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 500
+        file_upload_limit: 20
+        image_file_batch_limit: 10
+        image_file_size_limit: 10
+        single_chunk_attachment_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: XGMC・GMC・CGMC(アプレシア)/GM3200・GM100(NEC)のメディアコンバーターと光モジュールについて、登録資料(マニュアル・仕様書)を根拠に、出典(資料名とページ)付きでお答えします。型番が分かる場合は入れてもらうと、より正確に答えられます。
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions:
+    - XGMC-2016の消費電力を教えてください
+    - SENDが出たときの対処を教えて
+    - GM3200のCTRL盤の交換手順は?
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: code
+      id: 1001-source-1002-target
+      source: '1001'
+      sourceHandle: source
+      target: '1002'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: assigner
+      id: 1002-source-1003-target
+      source: '1002'
+      sourceHandle: source
+      target: '1003'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: assigner
+        targetType: knowledge-retrieval
+      id: 1003-source-1011-target
+      source: '1003'
+      sourceHandle: source
+      target: '1011'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: knowledge-retrieval
+        targetType: knowledge-retrieval
+      id: 1011-source-1012-target
+      source: '1011'
+      sourceHandle: source
+      target: '1012'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: knowledge-retrieval
+        targetType: knowledge-retrieval
+      id: 1012-source-1013-target
+      source: '1012'
+      sourceHandle: source
+      target: '1013'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: knowledge-retrieval
+        targetType: code
+      id: 1013-source-1020-target
+      source: '1013'
+      sourceHandle: source
+      target: '1020'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: llm
+      id: 1020-source-1030-target
+      source: '1020'
+      sourceHandle: source
+      target: '1030'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: code
+      id: 1030-source-1040-target
+      source: '1030'
+      sourceHandle: source
+      target: '1040'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: answer
+      id: 1040-source-1050-target
+      source: '1040'
+      sourceHandle: source
+      target: '1050'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        desc: ''
+        selected: false
+        title: 開始
+        type: start
+        variables: []
+      height: 73
+      id: '1001'
+      position:
+        x: 40
+        y: 300
+      positionAbsolute:
+        x: 40
+        y: 300
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "import json\nimport re\ntry:\n    import unicodedata\nexcept Exception:  # サンドボックスで利用できない場合は全角英数記号のみ半角化する\n    class unicodedata:\n        @staticmethod\n        def normalize(form, s):\n            return \"\".join(chr(ord(c) - 0xFEE0) if 0xFF01 <= ord(c) <= 0xFF5E else (\" \" if c == \"\\u3000\" else c) for c in s)\n\n# ============================================================\n# 前処理(Dify コードノード)  ver5.0\n#   入力 : query(利用者の入力) / last_model(直前の話題の型番)\n#   出力 : question(整えた質問文) / q1〜q3(検索語) / info_json(資料整理に渡す情報) / new_last_model\n# 質問は弾かない。型番の確認・聞き返し・用途外の判定はしない。\n# ここで行うのは、検索に当たりやすくするための補助だけ:\n#   ・全角/半角、ハイフンの表記ゆれをそろえる  ・質問中の型番を拾う(無ければ直前の話題の型番を使う)\n#   ・言い換えの語(重さ → 質量 など)と、シリーズ資料の代表型番を検索語に加える\n#   ・型番が 2 つ以上ある質問、文が 2 つ以上ある質問は、分けた検索語も作る\n# ============================================================\n\n# ---- 登録資料に記載のある型番(ナレッジ 01/02/03 の資料名・本文から抽出) ----\nAPRESIA = [\n    \"XGMC-2016\", \"XGMC-2116\", \"XGMC-2001L\", \"XGMC-2001LDW\", \"XGMC-2101X\", \"XGMC-2101X-PSR\",\n    \"XGMC-2101LDW\", \"XGMC-2101LDW-PSR\", \"GMC-2001\", \"GMC-2101\", \"GMC-2101-PSR\", \"GMC-2201\",\n    \"CGMC-2101LDW\", \"CGMC-2101LDW2\", \"CGML-2001VLT\", \"CGML-2001VLT-P\", \"CGML-2101LDW\", \"CGML-2101LDW2\", \"XGML-2001L\", \"XGML-2001LDW\",\n    \"XGML-2001VLT\", \"XGML-2001VLT2\", \"XGML-2001X\", \"XGML-2101X\", \"XGML-2101LDW\", \"XGML-2101LX\",\n    \"X2L-G2001\", \"X2L-G2201\", \"XGAL-2002PB\", \"XGAL-2102PB\", \"XGMU-SNMP\",\n    \"OPL-3002CW\", \"OPL-3008DW\", \"OPL-3016DW\", \"OPL-3104DW\", \"OPL-3108DW\", \"OPL-4008DW\", \"OPL-5008DW\",\n    \"OPX-3016DW\", \"OPX-4140DW\", \"PSU-850-AC\", \"PSU-850-DC48V\",\n]\nNEC = [\n    \"GM3200\", \"ME3200\", \"GM100\", \"ME100\", \"GM100X-R\", \"GM100TR-R\", \"GM100T-R\", \"GM100X-R201\",\n    \"GM100T-R201\", \"GM100X\", \"GM100TR\", \"GM100T\", \"ME100R\", \"ME100-R\", \"ME100R1\", \"ME100-R1\", \"ME100R-201\",\n]\nMODULES = [\n    \"H-LX40-SFP\", \"H-LX80-SFP\", \"H-SX-SFP\", \"H-LX-SFP\", \"H-SX-SFP-A\", \"H-T-SFP\", \"BX80-SFP\",\n    \"H-BX80-SFP\", \"H-BX120-SFP\", \"H-BX80A-SFP\", \"H-BX20-SFP\", \"H-BX40-SFP\", \"H-BX60-SFP\", \"H-DW-SFP\",\n    \"H-DW-SFP-A\", \"LR-XFP\", \"H-LR-XFP\", \"H-SR-XFP\", \"H-ER-XFP\", \"H-DW-XFP\", \"A-EDFA_BP-XFP\",\n    \"A-EDFA_PP-XFP\", \"10G-LR-SFP+\", \"10G-SR-SFP+\", \"H-LR4-QSFP28\", \"H-SR4-QSFP28\", \"QSFP28-100G-LR4\",\n    \"H-LR4-CFP4\", \"H-DW-CFP2\", \"HTR6534BNR\", \"H-LR-SFP+A\", \"H-LR-SFP+I\", \"H-LR-SFP+\", \"H-SR-SFP+A\", \"H-SR-SFP+\", \"H-10T-SFP+\",\n    \"H-BR60-SFP+D\", \"H-BR60-SFP+U\", \"H-BR60-SFP\", \"H-BR40A-SFP+D\", \"H-BR40A-SFP+U\", \"H-BR40A-SFP\",\n    \"H-BX40-D\", \"H-BX40-U\", \"H-BX80-D\", \"H-BX80-U\", \"H-BX80A-D1\", \"H-BX80A-U1\",\n    \"H-BX120-D\", \"H-BX120-U\", \"H-BX60-D\", \"H-BX60-U\", \"H-LX80\", \"H-DW2-CFP2\",\n    \"NLPHQSFP28-ZR4\", \"FOG8821-CE1\", \"FOG8821-TE1\", \"FOG8841-CE1\", \"FOG8841-TE1\",\n    \"FOG8881-CE1\", \"FOG8881-TE1\", \"TR-DX12B-M00\", \"TR-DX33B-M00\", \"A-EDFA/PP-XFP\",\n]\n# 資料名に型番が無い機種 → その機種が対象に含まれるシリーズ資料の代表型番(ナレッジの「機種と資料の対応表」と同じ内容)\n# コマンドリファレンス・ログトラップ一覧・MIB仕様・リリースノートは、代表機種の名前の資料に同じシリーズの機種が記載されている\nSERIES = {\n    \"XGMC-2001LDW\": [\"XGMC-2001L\"], \"XGMC-2101LDW-PSR\": [\"XGMC-2101X\", \"XGMC-2016\"], \"XGMC-2101LDW\": [\"XGMC-2101X\", \"XGMC-2016\"],\n    \"XGMC-2101X-PSR\": [\"XGMC-2101X\"], \"GMC-2101\": [\"GMC-2001\"], \"GMC-2101-PSR\": [\"GMC-2001\"], \"GMC-2201\": [\"XGMC-2016\"],\n    \"CGMC-2101LDW\": [\"XGMC-2016\"],\n    # ラインカード・管理モジュール: 集合型 XGMC-2016 の資料(コマンド・ログ・MIB・リリースノート)に記載されている\n    \"CGML-2001VLT\": [\"XGMC-2016\"], \"CGML-2001VLT-P\": [\"XGMC-2016\"], \"CGML-2101LDW\": [\"XGMC-2016\"], \"CGML-2101LDW2\": [\"XGMC-2016\"],\n    \"XGML-2001L\": [\"XGMC-2016\"], \"XGML-2001LDW\": [\"XGMC-2016\"], \"XGML-2001VLT\": [\"XGMC-2016\"], \"XGML-2001VLT2\": [\"XGMC-2016\"],\n    \"XGML-2001X\": [\"XGMC-2016\"], \"XGML-2101X\": [\"XGMC-2016\"], \"XGML-2101LDW\": [\"XGMC-2016\"], \"XGML-2101LX\": [\"XGMC-2016\"],\n    \"X2L-G2001\": [\"XGMC-2016\"], \"X2L-G2201\": [\"XGMC-2016\"], \"XGAL-2002PB\": [\"XGMC-2016\"], \"XGAL-2102PB\": [\"XGMC-2016\"],\n    \"XGMU-SNMP\": [\"XGMC-2016\"],\n}\n# リリースノートの最新版(系統の代表型番 → 版)。新しい版のリリースノートを登録したら、ここも書き換える\nLATEST_RN = {\"XGMC-2016\": \"1.05.49\", \"GMC-2001\": \"1.05.11\", \"XGMC-2001L\": \"1.05.11\", \"XGMC-2101X\": \"1.05.36\"}\nFAMILIES = [\"XGMC\", \"GMC\", \"CGMC\", \"XGML\", \"CGML\", \"APRESIA\", \"GM3200シリーズ\", \"XGMCシリーズ\"]\nKNOWN = {m.upper(): m for m in APRESIA + NEC + MODULES}\nMODULE_SET = {m.upper() for m in MODULES}\nNEC_SET = {m.upper() for m in NEC}\n\n# 型番の数字部分 → 候補(「2001の仕様」のような曖昧入力の聞き返し用)\nDIGIT_INDEX = {}\nfor _m in APRESIA + NEC:\n    for _d in re.findall(r\"\\d{3,4}\", _m):\n        DIGIT_INDEX.setdefault(_d, [])\n        if _m not in DIGIT_INDEX[_d]:\n            DIGIT_INDEX[_d].append(_m)\n\n# ---- 日本語の誤変換・脱字(よくある誤り → 正しい語) ----\nTYPO = {\n    \"商品電力\": \"消費電力\", \"消費電略\": \"消費電力\", \"消費電カ\": \"消費電力\", \"交感\": \"交換\", \"交歓\": \"交換\",\n    \"波調\": \"波長\", \"破長\": \"波長\", \"仕用\": \"仕様\", \"使用書\": \"仕様書\", \"確忍\": \"確認\", \"状体\": \"状態\",\n    \"手准\": \"手順\", \"質料\": \"質量\", \"設定置\": \"設定値\",\n}\nKATAKANA_TERMS = [\n    \"コマンド\", \"レベル\", \"モジュール\", \"ファームウェア\", \"バージョン\", \"アラーム\", \"インタフェース\",\n    \"インターフェース\", \"ポート\", \"ラインカード\", \"マニュアル\", \"アッテネーター\", \"トランシーバー\",\n    \"リリースノート\", \"ログイン\", \"パスワード\", \"メンテナンス\", \"スイッチ\", \"ケーブル\", \"コンソール\",\n]\nKATAKANA_OK = set(KATAKANA_TERMS) | {\n    \"ログ\", \"カード\", \"ファン\", \"ユニット\", \"レーザ\", \"レーザー\", \"ページ\", \"ファイル\", \"アップ\", \"ダウン\",\n    \"リンク\", \"パス\", \"スルー\", \"シート\", \"エラー\", \"フレーム\", \"テスト\", \"ループ\", \"リモート\", \"ローカル\",\n    \"ユーザー\", \"ユーザ\", \"グリッド\", \"アンプ\", \"パワー\", \"モニター\", \"ダウンロード\", \"アップロード\",\n    \"リブート\", \"トラップ\", \"ツリー\", \"フロー\", \"シリーズ\", \"メディアコンバーター\", \"メディアコンバータ\",\n    \"ネットワーク\", \"サーバー\", \"サーバ\", \"コンフィグ\", \"ステータス\", \"サポート\", \"コミュニティ\",\n    \"コミュニティー\", \"クラウド\", \"ラック\", \"フル\", \"セット\", \"タイプ\", \"サイズ\", \"カタログ\", \"ライン\",\n    \"アップ\", \"チューナブル\", \"チューナーブル\", \"ブースター\", \"モード\", \"データ\", \"システム\", \"プロンプト\",\n}\n\nASPECTS = [\n    # (正規表現, 検索用の追加キーワード)\n    (r\"皮相電力\", \"皮相電力 VA 消費電力 標準仕様書\"),\n    (r\"消費電力|電力|power consumption|power\", \"消費電力 最大消費電力 主要諸元 標準仕様書\"),\n    (r\"質量|重量|重さ|weight|mass\", \"質量 概算質量 重量 kg 主要諸元\"),\n    (r\"寸法|サイズ\", \"寸法 外形寸法 mm\"),\n    (r\"送信波長|波長|wavelength\", \"送信波長 nm 伝送特性\"),\n    (r\"光規格値|光規格\", \"光規格値 受信 送信 dBm 波長 機器仕様一覧 コネクタ モジュール\"),\n    (r\"光送信レベル|送信レベル|光レベル|光出力\", \"光送信レベル 光受信レベル dBm 伝送特性\"),\n    (r\"伝送距離|距離\", \"伝送距離 光送信レベル 光受信レベル\"),\n    (r\"ログ|log\", \"ログ show log\"),\n    (r\"状態|ステータス|status\", \"状態 表示 show status show diagnosis 運用状態\"),\n    (r\"CTRL盤|制御盤\", \"制御盤 CTRL盤 CTRL1\"),\n    (r\"交換\", \"交換 挿入 抜去 MNT スイッチ PKGの追加・削除・交換\"),\n    (r\"盤の種類|実装できる盤|装置構成|実装できるカード|カード|盤の構成\", \"実装 盤 CH盤 制御盤 電源盤 品名 構成\"),\n    (r\"ラインカード\", \"ラインカード 搭載 スロット 標準仕様書\"),\n    (r\"SEND\", \"SEND 暫定対処 ATT アッテネーター 光出力 tx-attenuator\"),\n    (r\"ATT|アッテネーター|減衰\", \"ATT アッテネーター tx-attenuator SEND 暫定対処\"),\n    (r\"MIB\", \"MIB MIBツリー MIB仕様\"),\n    (r\"障害|切り分け|トラブル\", \"障害対策 トラブルシュート 保守 LED\"),\n    (r\"XFP\", \"XFP 対応XFP型式 H-LR-XFP H-SR-XFP H-ER-XFP\"),\n    (r\"SFP\", \"SFP SFPモジュール 光トランシーバ\"),\n    (r\"手順書|交換編|FTP編\", \"GM3200ファームウェア 更新手順 CTRL盤交換 バージョンアップ手順書\"),\n    (r\"機器仕様一覧\", \"機器仕様一覧 付録(機器仕様) 装置名 消費電力 光規格値\"),\n    (r\"リリースノート|バージョン|Ver|ver\", \"リリース情報 機能追加 機能 Ver リリースノート\"),\n    (r\"ファームウェア|ダウンロード|download\", \"ファームウェア system-download ダウンロード\"),\n    (r\"SNMP|コミュニティ\", \"SNMP community コミュニティー名 初期設定\"),\n    (r\"警報転送|S6|S7\", \"警報転送 SEND RLDN S6 S7 リンクパススルー\"),\n    (r\"違い|比較|差分\", \"概要 仕様 特長\"),\n    (r\"コマンド|command\", \"コマンド 構文\"),\n    (r\"(コマンド|command).*(すべて|全て|全部|一覧|列挙)|(すべて|全て|全部|一覧|列挙).*(コマンド|command)\", \"コマンド一覧 章構成\"),\n    (r\"(SFP|XFP|光モジュール).*(すべて|全て|全部|一覧|列挙)|登録されている.*(SFP|XFP|光モジュール)\", \"光モジュール一覧 仕様書の一覧 登録されている\"),\n    (r\"取扱説明書|取説|仕様書|資料\", \"取扱説明書 標準仕様書 マニュアル\"),\n]\nDEVICE_ASPECT = (\n    r\"消費電力|電力|質量|重量|重さ|寸法|ポート|コマンド|ログ|状態|波長|伝送距離|距離|仕様|設定|手順|交換|LED|\"\n    r\"アラーム|レベル|盤|カード|構成|MIB|規格|power|weight|command\"\n)\nDOC_REF = r\"機器仕様一覧|資料|手順書|仕様書|取扱説明書|取説|マニュアル|登録されている|一覧|どこに|何ページ\"\n\n\ndef nfkc(s):\n    s = unicodedata.normalize(\"NFKC\", s or \"\")\n    s = re.sub(r\"(?<=[A-Za-z0-9])[‐‑‒–—―−ー](?=[A-Za-z0-9])\", \"-\", s)\n    s = re.sub(r\"\\b(XGMC|CGMC|XGML|CGML|GMC|OPL|OPX)\\s?(\\d{4})\", r\"\\1-\\2\", s, flags=re.I)\n    s = re.sub(r\"\\b(GM|ME)-(\\d{3,4})\\b\", r\"\\1\\2\", s, flags=re.I)\n    return s.strip()\n\n\ndef dl(a, b):\n    # Damerau-Levenshtein 距離(型番の誤り判定用)\n    a, b = a.upper(), b.upper()\n    d = [[0] * (len(b) + 1) for _ in range(len(a) + 1)]\n    for i in range(len(a) + 1):\n        d[i][0] = i\n    for j in range(len(b) + 1):\n        d[0][j] = j\n    for i in range(1, len(a) + 1):\n        for j in range(1, len(b) + 1):\n            c = 0 if a[i - 1] == b[j - 1] else 1\n            d[i][j] = min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + c)\n            if i > 1 and j > 1 and a[i - 1] == b[j - 2] and a[i - 2] == b[j - 1]:\n                d[i][j] = min(d[i][j], d[i - 2][j - 2] + 1)\n    return d[len(a)][len(b)]\n\n\nTOKEN_RE = re.compile(r\"(?<![A-Za-z0-9_\\-/+.])([A-Za-z0-9][A-Za-z0-9_\\-/+]*[A-Za-z0-9+])\")\nDEVICE_LIKE = re.compile(r\"^[A-Z]{1,5}-?\\d{3,4}[A-Z0-9]*(?:[-/][A-Z0-9]+)*$\")\nMODULE_LIKE = re.compile(r\"^[A-Z0-9][A-Z0-9_\\-/]*-?(?:SFP\\+?|SPF\\+?|FSP\\+?|XFP|XPF|FXP|QSFP28|CFP4|CFP2)(?:[-/+][A-Z0-9\\-/+]+)?$\")\nIGNORE = re.compile(r\"^(TD\\d|SP\\d|IEEE|RJ-?45|ITU|VER|V\\d|CAT|FTL|FCL|FIM)\", re.I)\n\n\ndef is_known(tok):\n    u = tok.upper()\n    if u in KNOWN:\n        return KNOWN[u]\n    # 既知の型番 + \"-\"/\"/\" 区切りの派生(例: XGMC-2101X-PSR、GM3200-CTRL1、H-LX40-SFP/R)\n    for k in sorted(KNOWN, key=len, reverse=True):\n        if u.startswith(k) and len(u) > len(k) and u[len(k)] in \"-/+\":\n            return KNOWN[k] if k not in (\"GM100\", \"ME100\") else tok\n    # GM100 系の派生型番(GM100X-R/L 等)\n    if re.match(r\"^GM100(X|T|TR|T_X)?(-R)?(\\d{3})?(/[A-Z]+)?(-201)?$\", u) or re.match(r\"^ME100(R|-R)?\\d?(-\\d{3})?(/[A-Z]+)?(-201)?$\", u):\n        return tok\n    return None\n\n\ndef extract_models(text):\n    found = []\n    for m in TOKEN_RE.finditer(text):\n        tok = m.group(1).rstrip(\"/-\")\n        u = tok.upper()\n        if IGNORE.match(u):\n            continue\n        if not (tok[0].isupper() or tok[0].isdigit()):\n            continue\n        known = is_known(tok)\n        kind = \"module\" if (MODULE_LIKE.match(u) or u in MODULE_SET) else (\"device\" if DEVICE_LIKE.match(u) else None)\n        if known:\n            found.append({\"tok\": tok, \"model\": known, \"valid\": True, \"pos\": m.start(), \"kind\": kind or \"device\"})\n        elif kind:\n            found.append({\"tok\": tok, \"model\": tok, \"valid\": False, \"pos\": m.start(), \"kind\": kind})\n    return found\n\n\ndef suggest(tok, kind):\n    pool = MODULES if kind == \"module\" else APRESIA + [\"GM3200\", \"ME3200\", \"GM100\", \"ME100\"]\n    scored = sorted(((dl(tok, c), c) for c in pool), key=lambda x: (x[0], len(x[1])))\n    # 1文字違い(置換・脱字・余分・隣接入替え)のみを候補にする。離れた型番(GM5000→GM3200 等)は候補にしない\n    out = [c for d, c in scored if d <= 1][:3]\n    if not out and kind != \"module\":\n        for dg in re.findall(r\"\\d{3,4}\", tok):\n            out += [c for c in DIGIT_INDEX.get(dg, []) if c not in out]\n    return out[:3]\n\n\ndef aspects_for(text):\n    extra = []\n    for pat, kw in ASPECTS:\n        if re.search(pat, text, flags=re.I):\n            extra.append(kw)\n    return extra\n\n\ndef english_to_japanese(text):\n    if re.search(r\"[ぁ-んァ-ヶ一-龥]\", text):\n        return text\n    t = text\n    rep = [\n        (r\"power consumption\", \"消費電力\"), (r\"apparent power\", \"皮相電力\"), (r\"weight|mass\", \"質量\"),\n        (r\"wavelength\", \"送信波長\"), (r\"transmit(ting)? power|output power\", \"光送信レベル\"),\n        (r\"commands?\", \"コマンド\"), (r\"logs?\", \"ログ\"), (r\"status|state\", \"状態\"),\n    ]\n    found = [ja for pat, ja in rep if re.search(pat, t, flags=re.I)]\n    models = [m[\"model\"] for m in extract_models(t)]\n    if found and models:\n        return \"%sの%sを教えてください\" % (\"と\".join(models), \"と\".join(found))\n    return text\n\n\nHISTORY_RE = r\"どのバージョン|何バージョン|どの版|いつから|バージョン(間)?の(違い|差分|変更)|差分|旧バージョン|以前のバージョン|過去のバージョン|履歴|追加された|変更された|修正された|削除|廃止\"\nRELEASE_RE = r\"リリースノート|不具合|既知の問題|既知問題|制限事項|機能追加|仕様変更|サポートバージョン|バージョンアップ|追加された|修正された|変更された|サポートされ\"\n\n\ndef squeeze(s):\n    return re.sub(r\"\\s+\", \" \", s).strip()[:250]\n\n\ndef fix_case(text):\n    \"\"\"小文字で書かれた型番(xgmc-2016、h-lx40-sfp など)を、登録している表記に直す\"\"\"\n    def rep(m):\n        tok = m.group(1)\n        known = is_known(tok.upper())\n        return m.group(0).replace(tok, tok.upper() if known else tok)\n    return TOKEN_RE.sub(rep, text)\n\n\ndef main(query: str, last_model: str) -> dict:\n    text = english_to_japanese(fix_case(nfkc(query or \"\")))\n    last_model = (last_model or \"\").strip()\n    ms = extract_models(text)\n    names = list(dict.fromkeys(m[\"model\"] for m in ms if m[\"valid\"]))\n    unknown = list(dict.fromkeys(m[\"tok\"] for m in ms if not m[\"valid\"]))\n    hints = []\n    carried = \"\"\n    if not names and not unknown and last_model:\n        # 型番のない質問: 直前の話題の型番を検索の手がかりにする(聞き返さない)\n        carried = last_model\n        hints.append(\"質問に型番がありません。直前の話題は「%s」です。その続きの質問と読める場合は %s について答え、そう読めない場合は資料から分かる範囲で答えてください。\" % (last_model, last_model))\n    elif not names and not unknown:\n        hints.append(\"質問に型番がありません。資料から分かる範囲で答え、どの装置・どの資料の内容かを回答の中で明記してください。装置によって内容が違う場合は、装置ごとに分けて示してください。\")\n    for tok in unknown:\n        kind = next(m[\"kind\"] for m in ms if m[\"tok\"] == tok)\n        cands = suggest(tok, kind)\n        hints.append(\"質問の「%s」は、登録している型番の一覧にありません%s。資料に「%s」の記載があればそれを答え、無ければ記載が無いことを伝えたうえで、近い型番の内容を「%s ではなく ○○ の内容です」と断って示してください。\"\n                     % (tok, \"(近い型番: %s)\" % \"、\".join(cands) if cands else \"\", tok, tok))\n    search_models = names or ([carried] if carried else [])\n    asp = \" \".join(aspects_for(text))\n    history = bool(re.search(r\"\\d+\\.\\d{2}\\.\\d{2}\", text)) or bool(re.search(HISTORY_RE, text))\n    if re.search(r\"最新\", text) and not re.search(r\"\\d+\\.\\d{2}\\.\\d{2}\", text):\n        history = False\n    release = bool(re.search(RELEASE_RE, text))\n    if release and not history:\n        for n in search_models or [\"XGMC-2016\"]:\n            for fam in [n] + SERIES.get(n, []):\n                if fam in LATEST_RN and LATEST_RN[fam] not in asp:\n                    asp += \" Ver.%s\" % LATEST_RN[fam]\n    if release and \"リリースノート\" not in asp:\n        asp += \" リリースノート\"\n    series = [s for n in search_models for s in SERIES.get(n, [])]\n    extra = \" \".join(dict.fromkeys(search_models + series))\n    queries = [squeeze(\"%s %s %s\" % (text, extra, asp))]\n    if len(names) >= 2:\n        # 比較など、型番が 2 つ以上ある質問: 型番ごとにも検索する\n        queries += [squeeze(\"%s %s %s %s\" % (n, \" \".join(SERIES.get(n, [])), text, asp)) for n in names[:2]]\n    else:\n        # 文が 2 つ以上ある質問、「、」で質問を並べた入力: 文ごとにも検索する\n        segs = [s.strip() for s in re.split(r\"[。?？\\n]+|、(?=[^、。]{8,}(?:教えて|ですか|ますか|は\\?|とは))\", text) if len(s.strip()) >= 6]\n        if len(segs) >= 2:\n            queries += [squeeze(\"%s %s %s\" % (s, extra, \" \".join(aspects_for(s)))) for s in segs[:2]]\n    while len(queries) < 3:\n        queries.append(queries[0])\n    info = {\"question\": text, \"models\": search_models, \"unknown\": unknown, \"hints\": hints, \"history\": history}\n    return {\"question\": text or \"-\", \"q1\": queries[0] or \"-\", \"q2\": queries[1] or \"-\", \"q3\": queries[2] or \"-\",\n            \"info_json\": json.dumps(info, ensure_ascii=False), \"new_last_model\": (names[0] if names else last_model)}\n"
+        code_language: python3
+        desc: 表記ゆれをそろえ、型番と言い換えの語を検索語に加える(質問は弾かない)
+        outputs:
+          question:
+            children: null
+            type: string
+          q1:
+            children: null
+            type: string
+          q2:
+            children: null
+            type: string
+          q3:
+            children: null
+            type: string
+          info_json:
+            children: null
+            type: string
+          new_last_model:
+            children: null
+            type: string
+        selected: false
+        title: 前処理
+        type: code
+        variables:
+        - value_selector:
+          - sys
+          - query
+          variable: query
+        - value_selector:
+          - conversation
+          - last_model
+          variable: last_model
+      height: 96
+      id: '1002'
+      position:
+        x: 340
+        y: 300
+      positionAbsolute:
+        x: 340
+        y: 300
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        desc: ''
+        items:
+        - input_type: variable
+          operation: over-write
+          value:
+          - '1002'
+          - new_last_model
+          variable_selector:
+          - conversation
+          - last_model
+          write_mode: over-write
+        selected: false
+        title: 会話変数の更新
+        type: assigner
+        version: '2'
+      height: 112
+      id: '1003'
+      position:
+        x: 640
+        y: 300
+      positionAbsolute:
+        x: 640
+        y: 300
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        dataset_ids: &id001
+        - MPDhgafb+/e062ZCexTBmwjzzMNP/s9v4UnU0LOu2YQsX9Q/Qory3aZd/aj0/FBQ
+        - V6ZS0+4qM+RCfVKWWCohZpP1E7S0cDmx0t3HmttUmgNxCusMmkkmU3wPHFlbk6pN
+        - 1zkwOkhm960zZmuX2rGR59YMe7TcaY0vXcr+OKvk8JmZcM0+kwUR1LvjD1kyl6Ct
+        - syio7VE4j4Sn0gnXskd0YV47mZqxwvRqSHkyxEpJgmXj88eUj04MeqNUFeFv88zH
+        - wv3l5KOWCqY8yPuhDxkk1E4UH7I8b/OfSN9e+px49QbjR4Wnn7Lz6IdmD7fieTID
+        - AEkXZF40+bFG4XYPKJs31Bc8i1k+9LudI7O20/E2zByl8YoC+UtHqxwRkJ1fs4yW
+        desc: 質問全体で検索
+        multiple_retrieval_config:
+          reranking_enable: true
+          reranking_mode: reranking_model
+          reranking_model:
+            model: Qwen/Qwen3-Reranker-4B
+            provider: langgenius/openai_api_compatible/openai_api_compatible
+          score_threshold: null
+          top_k: 8
+          weights:
+            keyword_setting:
+              keyword_weight: 1
+            vector_setting:
+              embedding_model_name: Qwen/Qwen3-Embedding-8B
+              embedding_provider_name: langgenius/huggingface_tei/huggingface_tei
+              vector_weight: 0
+            weight_type: customized
+        query_attachment_selector: []
+        query_variable_selector:
+        - '1002'
+        - q1
+        retrieval_mode: multiple
+        selected: false
+        title: 知識検索1
+        type: knowledge-retrieval
+      height: 190
+      id: '1011'
+      position:
+        x: 940
+        y: 300
+      positionAbsolute:
+        x: 940
+        y: 300
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        dataset_ids: *id001
+        desc: 型番ごと・文ごとの検索(分けない質問は知識検索1と同じ検索語)
+        multiple_retrieval_config:
+          reranking_enable: true
+          reranking_mode: reranking_model
+          reranking_model:
+            model: Qwen/Qwen3-Reranker-4B
+            provider: langgenius/openai_api_compatible/openai_api_compatible
+          score_threshold: null
+          top_k: 8
+          weights:
+            keyword_setting:
+              keyword_weight: 1
+            vector_setting:
+              embedding_model_name: Qwen/Qwen3-Embedding-8B
+              embedding_provider_name: langgenius/huggingface_tei/huggingface_tei
+              vector_weight: 0
+            weight_type: customized
+        query_attachment_selector: []
+        query_variable_selector:
+        - '1002'
+        - q2
+        retrieval_mode: multiple
+        selected: false
+        title: 知識検索2
+        type: knowledge-retrieval
+      height: 190
+      id: '1012'
+      position:
+        x: 1240
+        y: 300
+      positionAbsolute:
+        x: 1240
+        y: 300
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        dataset_ids: *id001
+        desc: 型番ごと・文ごとの検索(分けない質問は知識検索1と同じ検索語)
+        multiple_retrieval_config:
+          reranking_enable: true
+          reranking_mode: reranking_model
+          reranking_model:
+            model: Qwen/Qwen3-Reranker-4B
+            provider: langgenius/openai_api_compatible/openai_api_compatible
+          score_threshold: null
+          top_k: 8
+          weights:
+            keyword_setting:
+              keyword_weight: 1
+            vector_setting:
+              embedding_model_name: Qwen/Qwen3-Embedding-8B
+              embedding_provider_name: langgenius/huggingface_tei/huggingface_tei
+              vector_weight: 0
+            weight_type: customized
+        query_attachment_selector: []
+        query_variable_selector:
+        - '1002'
+        - q3
+        retrieval_mode: multiple
+        selected: false
+        title: 知識検索3
+        type: knowledge-retrieval
+      height: 190
+      id: '1013'
+      position:
+        x: 1540
+        y: 300
+      positionAbsolute:
+        x: 1540
+        y: 300
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "import json\nimport re\ntry:\n    import unicodedata\nexcept Exception:  # サンドボックスで利用できない場合は全角英数記号のみ半角化する\n    class unicodedata:\n        @staticmethod\n        def normalize(form, s):\n            return \"\".join(chr(ord(c) - 0xFEE0) if 0xFF01 <= ord(c) <= 0xFF5E else (\" \" if c == \"\\u3000\" else c) for c in s)\n\n# ============================================================\n# 資料整理(Dify コードノード)  ver5.0\n#   入力 : info_json(前処理の結果) / r1〜r3(知識検索 1〜3 の結果)\n#   出力 : context(LLM に渡す質問と資料) / meta_json(渡した資料の出典一覧。回答整形で使用) / loc_q1・loc_q2(格納先を引く検索語)\n# 検索結果を 1 つにまとめ、重複と目次ページを除き、質問に合いそうな順に並べて上位を LLM に渡す。\n# 資料は除外しない(質問の型番と違う資料も、順位を下げるだけで残す)。除くのは次の 2 つだけ:\n#   ・目次ページ  ・古い版のリリースノートのうち、最新版が検索されているもの(版の履歴・差分を聞く質問を除く)\n# ============================================================\n\nMAX_SOURCES = 6        # LLM に渡す資料の数\nBUDGET = 9000          # LLM に渡す資料の合計文字数\n\nNEC_WORDS = re.compile(r\"GM3200|GM100|ME3200|ME100|GM1600|付録_GM3200\", re.I)\nAPRESIA_WORDS = re.compile(r\"XGMC|GMC-|CGMC|XGML|CGML|XGMU|XGMC2Ware|APRESIA|Apresia\", re.I)\nSRC_RE = re.compile(r\"^\\s*【出典:\\s*(.+?)\\s*(?:\\|\\s*(.+?))?\\s*】\")\n# 資料名に型番が無い機種 → その機種が対象に含まれるシリーズ資料の代表型番(ナレッジの「機種と資料の対応表」と同じ内容)\n# コマンドリファレンス・ログトラップ一覧・MIB仕様・リリースノートは、代表機種の名前の資料に同じシリーズの機種が記載されている\nSERIES = {\n    \"XGMC-2001LDW\": [\"XGMC-2001L\"], \"XGMC-2101LDW-PSR\": [\"XGMC-2101X\", \"XGMC-2016\"], \"XGMC-2101LDW\": [\"XGMC-2101X\", \"XGMC-2016\"],\n    \"XGMC-2101X-PSR\": [\"XGMC-2101X\"], \"GMC-2101\": [\"GMC-2001\"], \"GMC-2101-PSR\": [\"GMC-2001\"], \"GMC-2201\": [\"XGMC-2016\"],\n    \"CGMC-2101LDW\": [\"XGMC-2016\"],\n    # ラインカード・管理モジュール: 集合型 XGMC-2016 の資料(コマンド・ログ・MIB・リリースノート)に記載されている\n    \"CGML-2001VLT\": [\"XGMC-2016\"], \"CGML-2001VLT-P\": [\"XGMC-2016\"], \"CGML-2101LDW\": [\"XGMC-2016\"], \"CGML-2101LDW2\": [\"XGMC-2016\"],\n    \"XGML-2001L\": [\"XGMC-2016\"], \"XGML-2001LDW\": [\"XGMC-2016\"], \"XGML-2001VLT\": [\"XGMC-2016\"], \"XGML-2001VLT2\": [\"XGMC-2016\"],\n    \"XGML-2001X\": [\"XGMC-2016\"], \"XGML-2101X\": [\"XGMC-2016\"], \"XGML-2101LDW\": [\"XGMC-2016\"], \"XGML-2101LX\": [\"XGMC-2016\"],\n    \"X2L-G2001\": [\"XGMC-2016\"], \"X2L-G2201\": [\"XGMC-2016\"], \"XGAL-2002PB\": [\"XGMC-2016\"], \"XGAL-2102PB\": [\"XGMC-2016\"],\n    \"XGMU-SNMP\": [\"XGMC-2016\"],\n}\nSERIES_KIND_RE = re.compile(r\"コマンドリファレンス|ログ・トラップ|ログトラップ|MIB仕様|リリースノート|CommandReference|LogTrap|MibSpec|ReleaseNote\", re.I)\nMODULE_IN_SRC = re.compile(r\"(?<![A-Z0-9])(?:H-)?[A-Z]{2,3}\\d{0,3}-(?:SFP|XFP)(?![A-Z0-9])\", re.I)\nCMDREF_RE = re.compile(r\"CommandReference|コマンドリファレンス\", re.I)\nSRC_MODEL_RE = re.compile(r\"(?:XGMC|CGMC|XGML|CGML|GMC)-?\\d{4}[A-Z]*\", re.I)\nSIGNED_RE = re.compile(r\"([-+]?\\d+(?:\\.\\d+)?)\\s*[〜~～]\\s*\\+(\\d+(?:\\.\\d+)?)\\s*(dBm|dB)\")\nTOPIC_SOURCES = [\n    (r\"交換編\", r\"交換編\"),\n    (r\"FTP編\", r\"FTP編\"),\n    (r\"SEND|ATT|アッテネーター|光出力\", r\"SEND発生時\"),\n    (r\"機器仕様一覧\", r\"機器仕様一覧\"),\n    (r\"手順書|交換編|FTP編|バージョンアップ\", r\"手順書|CTRL盤|ファームウェア\"),\n    (r\"XFP|SFP|光モジュール|トランシーバ\", r\"Transceiver_list|トランシーバ対応表|光モジュール一覧|SP61-|仕様書|SFP|XFP\"),\n    (r\"リリース|Ver|バージョン\", r\"Release|リリース|差分\"),\n    (r\"不具合|既知の問題|既知問題|制限事項|機能追加|仕様変更\", r\"リリースノート|ReleaseNote\"),\n]\nCORE_TERMS = [\n    \"皮相電力\", \"消費電力\", \"質量\", \"重量\", \"寸法\", \"送信波長\", \"受信波長\", \"波長\", \"光送信レベル\", \"光受信レベル\",\n    \"伝送距離\", \"ログ\", \"状態\", \"交換\", \"制御盤\", \"CTRL\", \"盤\", \"ラインカード\", \"MIB\", \"SEND\", \"ATT\", \"アッテネーター\",\n    \"障害\", \"トラブル\", \"XFP\", \"SFP\", \"手順\", \"リリース\", \"コマンド\", \"警報転送\", \"S6\", \"S7\", \"community\", \"コミュニティ\",\n    \"ファームウェア\", \"ダウンロード\", \"Multicast\", \"tech-support\", \"diagnosis\", \"10G_PKG\", \"削除\", \"追加\",\n]\n\n\ndef nf(s):\n    return unicodedata.normalize(\"NFKC\", s or \"\")\n\n\ndef src_of(item):\n    content = item.get(\"content\", \"\") if isinstance(item, dict) else str(item)\n    m = SRC_RE.match(content)\n    if m:\n        return m.group(1).strip(), (m.group(2) or \"\").strip(), content[m.end():]\n    title = \"\"\n    if isinstance(item, dict):\n        title = item.get(\"title\") or (item.get(\"metadata\") or {}).get(\"document_name\") or \"\"\n    return title.strip() or \"(資料名不明)\", \"\", content\n\n\ndef page_label(page):\n    p = re.sub(r\"\\(続き\\d+\\)\", \"\", page or \"\").strip()\n    m = re.match(r\"(\\d+)ページ\", p)\n    if m:\n        return \"p.\" + m.group(1)\n    return p\n\n\ndef is_toc(body):\n    b = nf(body)\n    return \"本文なし\" in b or len(re.findall(r\"[・.·…‥]{8,}\", b)) >= 2 or len(re.findall(r\"\\.{4,}\\s*\\d\", b)) >= 3\n\n\ndef doc_version(src):\n    \"\"\"コマンドリファレンスの(装置, 版)を返す。同じ装置の旧版は、最新版が検索されていれば使わない\"\"\"\n    if not CMDREF_RE.search(src):\n        return None, None\n    m = SRC_MODEL_RE.search(src)\n    v = re.search(r\"Ver\\.?(\\d+)\\.(\\d+)(?:\\.(\\d+))?\", src) or re.match(r\"(\\d+)\\.(\\d+)\\.(\\d+)-\", src)\n    if not m or not v:\n        return None, None\n    return m.group(0).upper().replace(\"-\", \"\"), tuple(int(x or 0) for x in v.groups())\n\n\ndef rn_version(src):\n    \"\"\"リリースノートの(系統, 版)を返す。例: XGMC-2016_リリースノート_Ver.1.05.49_… → (\"XGMC2016\", (1, 5, 49))\"\"\"\n    if not re.search(r\"リリースノート|ReleaseNote\", src, re.I):\n        return None, None\n    m = SRC_MODEL_RE.search(src)\n    v = re.search(r\"Ver\\.?(\\d+)\\.(\\d+)(?:\\.(\\d+))?\", src)\n    if not m or not v:\n        return None, None\n    return m.group(0).upper().replace(\"-\", \"\"), tuple(int(x or 0) for x in v.groups())\n\n\ndef same_item(a, b):\n    \"\"\"2 つのブロックがほぼ同じ内容か(既知の問題は版が変わっても同じ文面で再掲される)。項目番号と版の行を除いた行の一致率で判定\"\"\"\n    def ls(t):\n        return {re.sub(r\"\\s+\", \"\", l) for l in nf(t).split(\"\\n\")[1:] if len(l.strip()) >= 8 and not re.match(r\"\\s*(関連|発生バージョン)\", l)}\n    x, y = ls(a), ls(b)\n    return bool(x and y) and len(x & y) >= 0.6 * min(len(x), len(y))\n\n\ndef is_module(model):\n    \"\"\"光モジュールの型番か(SFP・XFP・QSFP・CFP を含む型番)\"\"\"\n    return bool(re.search(r\"SFP|XFP|QSFP|CFP\", nf(model), re.I))\n\n\ndef is_device_doc(src):\n    \"\"\"装置(メディアコンバーター本体)の資料か。資料名に装置の型番・シリーズ名がある資料を装置の資料とみなす\"\"\"\n    return bool(NEC_WORDS.search(src) or APRESIA_WORDS.search(src) or SRC_MODEL_RE.search(src))\n\n\ndef model_variants(model):\n    m = nf(model).upper()\n    return {m, m.replace(\"-\", \"\"), m.replace(\"-\", \" \")}\n\n\ndef has_model(text, model):\n    \"\"\"型番が語として含まれるか(GMC-2001 が XGMC-2001L に、XGMC-2001L が XGMC-2001LDW に部分一致しないようにする)\"\"\"\n    t = re.sub(r\"[‐‑‒–—―−]\", \"-\", nf(text)).upper()\n    return any(re.search(r\"(?<![A-Z0-9])%s(?![A-Z0-9])\" % re.escape(v), t) for v in model_variants(model))\n\n\ndef series_hit(src, model):\n    \"\"\"資料名がその機種のシリーズ資料(コマンド・ログ・MIB・リリースノート)か\"\"\"\n    return bool(SERIES_KIND_RE.search(src)) and any(has_model(src, s) for s in SERIES.get(nf(model).upper(), []))\n\n\ndef main(info_json: str, r1: list, r2: list, r3: list) -> dict:\n    try:\n        info = json.loads(info_json or \"{}\")\n    except Exception:\n        info = {}\n    text = nf(info.get(\"question\", \"\"))\n    models = info.get(\"models\", [])\n    cands, seen = [], {}\n    for li, res in enumerate([r1 or [], r2 or [], r3 or []]):\n        for rank, item in enumerate(res):\n            src, page, body = src_of(item)\n            if not body.strip() or is_toc(body):\n                continue\n            key = (src, page, body[:80])\n            # 検索の順位を基本の点にする(検索 1 = 質問全体の検索を少し重く見る)。複数の検索に出た資料は加点する\n            base = (8 if li == 0 else 7) - rank * 0.7\n            if key in seen:\n                cands[seen[key]][0] += 1.5\n                continue\n            score = base\n            hit = False\n            for mdl in models:\n                if has_model(src, mdl):\n                    score += 4; hit = True\n                elif series_hit(src, mdl):\n                    score += 3; hit = True\n                elif has_model(body, mdl):\n                    score += 2; hit = True\n            if models and not hit:\n                score -= 2                      # 質問の型番が出てこない資料は順位を下げる(除外はしない)\n            for qpat, spat in TOPIC_SOURCES:\n                if re.search(qpat, text, re.I) and re.search(spat, src, re.I):\n                    score += 2\n            if re.search(r\"すべて|全て|全部|一覧|列挙\", text) and \"一覧\" in (page or \"\") + src:\n                score += 4\n            seen[key] = len(cands)\n            cands.append([score, src, page, body])\n    cands = [tuple(c) for c in cands]\n    # リリースノート: 版の履歴・差分を聞く質問以外は、検索された中で最も新しい版を優先する\n    if not info.get(\"history\"):\n        newest = {}\n        for c in cands:\n            fam, ver = rn_version(c[1])\n            if fam and ver > newest.get(fam, ()):\n                newest[fam] = ver\n        kept = [((c[0] + 3,) + c[1:]) if rn_version(c[1])[0] and rn_version(c[1])[1] == newest[rn_version(c[1])[0]] else c for c in cands]\n        tops = [c for c in kept if rn_version(c[1])[0] and rn_version(c[1])[1] == newest[rn_version(c[1])[0]]]\n        best = {}\n        for t in tops:\n            best[rn_version(t[1])[0]] = max(best.get(rn_version(t[1])[0], -99), t[0] - 3)\n        # 古い版を残すのは、機能追加・仕様変更の項目で、最新版のどのブロックよりも上位にあり、最新版に同じ内容が無いときだけ\n        cands = [c for c in kept if c in tops or not rn_version(c[1])[0]\n                 or (re.search(r\"/ (機能追加|仕様変更) /\", nf(c[3])[:200]) and c[0] > best[rn_version(c[1])[0]]\n                     and not any(rn_version(t[1])[0] == rn_version(c[1])[0] and same_item(t[3], c[3]) for t in tops))]\n    # コマンドリファレンス: 同じ装置の旧版は、新しい版が検索されていれば使わない\n    latest = {}\n    for c in cands:\n        fam, ver = doc_version(c[1])\n        if fam and ver > latest.get(fam, ()):\n            latest[fam] = ver\n    cands = [c for c in cands if doc_version(c[1])[0] is None or doc_version(c[1])[1] == latest[doc_version(c[1])[0]]]\n    cands.sort(key=lambda x: -x[0])\n    good = cands[:MAX_SOURCES]\n    # 型番が 2 つ以上ある質問: 型番ごとに少なくとも 1 つの資料を入れる\n    for m in models[:3]:\n        if not any(has_model(c[1], m) or series_hit(c[1], m) or has_model(c[3], m) for c in good):\n            alt = next((c for c in cands if has_model(c[1], m) or series_hit(c[1], m) or has_model(c[3], m)), None)\n            if alt:\n                good = good[:MAX_SOURCES - 1] + [alt]\n    lines = [\"## 質問\", info.get(\"question\", \"\")]\n    for h in info.get(\"hints\", []):\n        lines.append(\"(補足: %s)\" % h)\n    rn_vers = {rn_version(c[1]) for c in good if rn_version(c[1])[0]}\n    if len(rn_vers) >= 2 and not info.get(\"history\"):\n        lines.append(\"(補足: 版の異なるリリースノートが含まれています。最も新しい版の記載を優先し、古い版だけにある内容を使うときは「Ver.x.xx.xx のリリースノートでは」と版を明記してください)\")\n    lines.append(\"\")\n    lines.append(\"## 資料\")\n    used, srcs = 0, []\n    for j, (sc, src, page, body) in enumerate(good, 1):\n        room = min(1500, BUDGET - used)\n        if room < 300:\n            break\n        b = re.sub(r\"【出典:[^】]*】\", \"\", nf(body))\n        b = re.sub(r\"[ \\t　]+\", \" \", b)\n        b = re.sub(r\"\\s*\\n\\s*\", \"\\n\", b).strip()[:room]\n        used += len(b)\n        ref = (src + \" \" + page_label(page)).strip()\n        lines.append(\"### 【資料%d】出典: %s\\n%s\" % (j, ref, b))\n        in_src = [m for m in models if has_model(src, m) or series_hit(src, m)]\n        srcs.append({\"src\": src, \"page\": page_label(page), \"ref\": ref, \"excerpt\": b[:1500],\n                     \"models\": in_src or [m for m in models if has_model(body, m)],\n                     \"signed\": [\"%s|%s|%s\" % g for g in SIGNED_RE.findall(nf(body))][:10]})\n    if not srcs:\n        lines.append(\"(該当する資料は検索されませんでした)\")\n    names = list(dict.fromkeys(s[\"src\"] for s in srcs))\n    return {\"context\": \"\\n\".join(lines), \"meta_json\": json.dumps({\"models\": models, \"sources\": srcs}, ensure_ascii=False),\n            \"loc_q1\": \" \".join(names[:5]) or \"格納先一覧\", \"loc_q2\": \" \".join(names[5:10]) or \"格納先一覧\"}\n"
+        code_language: python3
+        desc: 検索結果をまとめ、重複と目次を除き、質問に合いそうな順に上位 6 件を選ぶ
+        outputs:
+          context:
+            children: null
+            type: string
+          meta_json:
+            children: null
+            type: string
+          loc_q1:
+            children: null
+            type: string
+          loc_q2:
+            children: null
+            type: string
+        selected: false
+        title: 資料整理
+        type: code
+        variables:
+        - value_selector:
+          - '1002'
+          - info_json
+          variable: info_json
+        - value_selector:
+          - '1011'
+          - result
+          variable: r1
+        - value_selector:
+          - '1012'
+          - result
+          variable: r2
+        - value_selector:
+          - '1013'
+          - result
+          variable: r3
+      height: 96
+      id: '1020'
+      position:
+        x: 1840
+        y: 300
+      positionAbsolute:
+        x: 1840
+        y: 300
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        model:
+          completion_params:
+            max_tokens: 8192
+            temperature: 0.1
+          mode: chat
+          name: openai/gpt-oss-20b
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+        prompt_template:
+        - id: 369036f6-8bd2-5cc5-9ccb-32829c3ea8a7
+          role: system
+          text: 'Reasoning: low
+
+
+            あなたはメディアコンバーター(アプレシア製 XGMC/GMC/CGMC シリーズ、NEC製 GM3200/GM100 など)と光モジュールの登録資料(マニュアル・仕様書)に基づいて回答する社内アシスタントです。
+
+            ユーザーメッセージに「## 質問」と、根拠の候補である「## 資料」(【資料n】出典: 資料名 p.ページ)が与えられます。
+
+
+            ## 回答の方針
+
+            1. 資料に書かれている内容を根拠に答える。資料にない内容(一般論・推測)で補わない。
+
+            2. 質問があいまいでも聞き返さず、資料から分かる範囲で答える。型番が無い質問や範囲の広い質問には、関係する資料の内容を装置(資料)ごとに整理して示し、最後に「型番や知りたい項目を指定すると、より絞り込んで回答できます」と一言添える。
+
+            3. 資料に答えの一部しか無いときは、分かる部分を答え、分からない部分は「◯◯については資料に記載が見つかりませんでした」と書く。どの資料にも関係する記載が無いときだけ、回答を「登録資料に記載が見つかりませんでした。原本のマニュアルを確認してください。」の一文にする(参照行は付けない)。
+
+            4. 質問の型番と違う装置の資料しか無いときは、その内容を質問の型番の内容として答えない。「◯◯の記載は見つからず、以下は△△の内容です」と断ってから示す。GM3200 と GM100、XGMC-2001L と GMC-2001 のように似た名前の別製品を取り違えない。
+
+            5. 数値は資料の表記・単位のまま書く。符号(+/-)や範囲の書き方も資料どおりに写す(例: 資料が「0〜+5dBm」なら「0〜+5 dBm」)。質問の単位(W・g・mW など)が資料の単位(VA・kg・dBm など)と違っても換算せず、「資料では◯◯と記載されています」と書く。
+
+            6. 手順は資料に書かれた順序どおりに番号付きリストで示す。コマンドはコードブロックで示す。
+
+            7. 「〜ですよね?」のような確認には、資料で確かめられない前提を肯定しない。前提が誤っていれば「いいえ、◯◯ではありません」と指摘し、資料に書かれた内容を示す。
+
+            8. 「すべて」「一覧」を求められたら、資料にある分だけを挙げる。資料の一部しか確認できないときは「主なもの」と明記し、記載場所(資料名)を案内する。網羅したと偽らない。
+
+            9. バージョンの差分・追加・削除の質問は、資料に明記されている内容だけを答える。バージョン番号を推測しない。
+
+            10. 価格・納期・在庫・他社製品・雑談など、登録資料の対象でない質問には、登録資料に記載が無いことを一文で伝える。
+
+            11. 「(補足: …)」が付いているときは、その補足に従う。
+
+            12. 回答は日本語で、結論から簡潔に書く。質問の復唱・検討メモ・英語の思考過程は出力しない。「簡潔に」「表で」などの指定があれば従う。ただし数値・コマンド名・参照は省略しない。
+
+
+            ## 出力形式
+
+            (回答の本文)
+
+            参照: 資料名 p.ページ ／ 資料名 p.ページ
+
+
+            ・参照には、回答に使った資料だけを書く。資料名とページは【資料n】の「出典:」の表記をそのまま書き写す(省略・言い換え・創作は禁止)。
+
+            ・質問が複数あるときは、質問ごとに小見出しを付けて答え、参照は最後にまとめて 1 行で書く。
+
+            '
+        - id: 2fb2cf27-1385-5861-b873-422c04af250a
+          role: user
+          text: '{{#1020.context#}}'
+        selected: false
+        structured_output_enabled: false
+        title: 回答生成LLM
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: '1030'
+      position:
+        x: 2140
+        y: 300
+      positionAbsolute:
+        x: 2140
+        y: 300
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "import json\nimport re\n\n# ============================================================\n# 回答整形(Dify コードノード)  ver5.0\n#   入力 : text(LLM の出力) / meta_json(資料整理が LLM に渡した資料の一覧) / loc1・loc2(格納先検索の結果)\n#   出力 : answer(利用者に返す回答)\n# ・思考タグ/英語の検討メモを除く\n# ・参照(資料名+ページ)を、LLM に渡した資料と照合する。渡していない資料名は除き、参照が無ければ最上位の資料を付ける\n# ・参照の下に、格納先一覧にある格納先を付ける\n# ・LLM が空の応答を返したときは、検索で見つかった箇所をそのまま表示する\n# ============================================================\n\nNOT_FOUND = \"登録資料に記載が見つかりませんでした。原本のマニュアルを確認してください。\"\nNF_RE = re.compile(r\"記載が見つかりません|記載はありません|記載がありません|見つかりませんでした\")\n# バージョンの質問で、回答に参照(出典)を付けられない場合の回答\nNO_RELATED = \"関連記載なし(登録資料に該当する記載が見つかりませんでした。原本のマニュアル・リリースノートを確認してください。)\"\nASK_VERSION_RE = re.compile(r\"どのバージョン|どの版|何バージョン|バージョンはどれ|バージョンは何|いつ(から)?(追加|削除|廃止|変更)\")\nVERSION_Q_RE = re.compile(r\"バージョン(?!アップ)|リリース|追加された|削除|廃止|\\d+\\.\\d{2}\\.\\d{2}\")  # 「バージョンアップ手順書」は対象外\nUNSTATED_RE = re.compile(r\"(明記|記載)(は|が|も)?(見つかりません|ありません|されていません|されておりません|無い|ない)|明記なし|記載なし\")\nVALUE_RE = re.compile(r\"\\d+(?:\\.\\d+)?\\s*(?:dBm|dB|nm|W|VA|kg|mm|Gbps|Mbps|V|A|℃|ページ)|`|show |configure \")\n\n\ndef is_not_found(body):\n    \"\"\"「記載なし」だけの回答か。値やコマンドを答えたうえで「mWでの記載はありません」等と添えた回答は記載なしにしない\"\"\"\n    b = (body or \"\").strip()\n    if re.match(r\"^(登録資料に)?(該当する)?(記載|情報)(が|は)(見つかりません|ありません)\", b):\n        return True\n    return bool(NF_RE.search(b)) and len(b) < 160 and not VALUE_RE.search(b)\n\n\ndef clean(text):\n    t = re.sub(r\"<think>.*?</think>\", \"\", text or \"\", flags=re.S)\n    t = t.replace(\"<think>\", \"\").replace(\"</think>\", \"\")\n    t = re.sub(r\"^\\s*(analysis|assistant|final)\\s*:?\", \"\", t, flags=re.I)\n    # 先頭に英語の検討メモが漏れた場合は、最初の日本語/見出し行まで削る\n    if re.match(r\"\\s*(We need|We must|We should|The user|Let's|Let us|I need|I will|According to|Okay|OK,)\", t):\n        m = re.search(r\"(【回答\\d+】|^[ \\t]*[ぁ-んァ-ヶ一-龥【#*|].*$)\", t, flags=re.M)\n        t = t[m.start():] if m else \"\"\n    return t.strip()\n\n\ndef norm_ref(s):\n    return re.sub(r\"[\\s　()（）\\[\\]［］_\\-‐]\", \"\", s or \"\").lower()\n\n\ndef fix_signs(ans, sources):\n    \"\"\"資料の「0〜+5 dBm」を LLM が「0〜5 dBm」と書いた場合に、資料どおりの符号に戻す\"\"\"\n    for s in sources:\n        for sv in s.get(\"signed\", []):\n            a, b, unit = sv.split(\"|\")\n            ans = re.sub(r\"(?<![\\d.+\\-])%s\\s*[〜~～\\-–]\\s*%s\\s*%s\" % (re.escape(a), re.escape(b), unit),\n                         \"%s〜+%s %s\" % (a, b, unit), ans)\n    return ans\n\n\ndef fix_refs(ans, sources, models=None):\n    \"\"\"参照行を検証して整える。資料にない出典は除き、無ければ上位の出典を付与する。\n    複数の型番を扱う質問(比較など)は、型番ごとに少なくとも1つの出典を付ける\"\"\"\n    body_lines, cited = [], []\n    for line in ans.splitlines():\n        stripped = line.strip()\n        m = re.match(r\"^[*>\\-\\s]*(参照|出典|参考)\\s*[:：]\\s*(.*)$\", stripped)\n        if m:\n            # 資料名に「／」「,」を含む資料(H-DW-CFP2／DCO、OPL-3008DW-A,B など)を区切り文字で分断しないよう、先に資料名を置き換えておく\n            refline = m.group(2)\n            for si, s in enumerate(sorted(sources, key=lambda s: -len(s[\"src\"]))):\n                refline = refline.replace(s[\"src\"], \"\\x00%d\\x00\" % si)\n            for x in re.split(r\"[、,／/]|\\s{2,}\", refline):\n                for si, s in enumerate(sorted(sources, key=lambda s: -len(s[\"src\"]))):\n                    x = x.replace(\"\\x00%d\\x00\" % si, s[\"src\"])\n                if x.strip():\n                    cited.append(x.strip())\n            continue\n        for mm in re.finditer(r\"【出典:\\s*([^|】]+?)\\s*(?:\\|\\s*([^】]+))?】\", line):\n            cited.append((mm.group(1) + \" \" + (mm.group(2) or \"\")).strip())\n        line = re.sub(r\"【出典:[^】]*】\", \"\", line)\n        body_lines.append(line)\n    body = \"\\n\".join(body_lines).strip()\n    if not body or is_not_found(body):\n        return body if body else NOT_FOUND\n    valid = []\n    # 同じ資料が複数ページあるときは、ページ(シート)が分かるものを優先して照合する\n    ordered = sorted(sources, key=lambda s: 0 if s.get(\"page\") else 1)\n    for c in cited:\n        cn = norm_ref(re.sub(r\"p\\.?\\s*\\d+|\\d+ページ.*\", \"\", c))\n        for s in ordered:\n            if cn and (cn in norm_ref(s[\"src\"]) or norm_ref(s[\"src\"]) in cn):\n                ref = s[\"ref\"]\n                pm = re.search(r\"p\\.?\\s*(\\d+)|(\\d+)ページ\", c)\n                if pm and s.get(\"page\", \"\").startswith(\"p.\"):   # 一覧ブロック(ページが「コマンド一覧 4章(70〜75ページ)」など)は出典の表記のまま使う\n                    ref = \"%s p.%s\" % (s[\"src\"], pm.group(1) or pm.group(2))\n                if ref not in valid:\n                    valid.append(ref)\n                break\n    # Excel 資料の参照にシート名が無いときは、同じ資料のシート名付きの検索結果から補う\n    for i, v in enumerate(valid):\n        if re.search(r\"\\.xlsx?$\", v, re.I):\n            alt = next((s[\"ref\"] for s in sources if s.get(\"page\") and v == s[\"src\"]), None)\n            if alt:\n                valid[i] = alt\n    valid = list(dict.fromkeys(valid))\n    if not valid and sources:\n        valid = [sources[0][\"ref\"]]\n    hbody = re.sub(r\"[‐‑‒–—―−]\", \"-\", body)  # LLM が型番・資料名に使う全角/特殊ハイフンを揃えて照合する\n    # 本文で資料名を挙げているのに参照に無い場合は、その資料の出典も付ける\n    for s in ordered:\n        stem = re.sub(r\"\\.(pdf|xlsx?|docx?|txt|md)$\", \"\", s[\"src\"], flags=re.I)\n        if len(stem) >= 6 and norm_ref(stem) in norm_ref(hbody) and not any(v.startswith(s[\"src\"]) for v in valid):\n            valid.append(s[\"ref\"])\n    # 本文に「資料名 の Nページ」とあるのに参照のページが違う場合は、本文のページに合わせる\n    for i, v in enumerate(valid):\n        m = re.match(r\"(.+?) p\\.(\\d+)$\", v)\n        if not m:\n            continue\n        stem = re.sub(r\"\\.(pdf|xlsx?)$\", \"\", m.group(1), flags=re.I)\n        pages = re.findall(r\"%s[^\\n]{0,20}?(?:の\\s*)?(?:(\\d+)\\s*ページ|p\\.\\s*(\\d+))\" % re.escape(stem).replace(\"\\\\-\", \"[-‐‑]\"), hbody)\n        pg = [a or b for a, b in pages]\n        if pg and m.group(2) not in pg:\n            valid[i] = \"%s p.%s\" % (m.group(1), pg[0])\n    valid = list(dict.fromkeys(valid))\n    if models and len(models) >= 2:\n        for m in models:\n            covered = any(m in s.get(\"models\", []) for s in sources for v in valid if v.startswith(s[\"src\"]))\n            extra = next((s[\"ref\"] for s in sources if m in s.get(\"models\", [])), None)\n            if not covered and extra and extra not in valid:\n                valid.append(extra)\n    if valid:\n        body += \"\\n\\n参照: \" + \" ／ \".join(valid)\n    return body\n\n\ndef fallback(sources):\n    if not sources:\n        return NOT_FOUND\n    s = sources[0]\n    return (\"(回答の自動生成に失敗したため、検索で見つかった該当箇所をそのまま表示します。内容は原本でご確認ください)\\n> \"\n            + s[\"excerpt\"].replace(\"\\n\", \"\\n> \") + \"\\n\\n参照: \" + s[\"ref\"])\n\n\nLOC_COLS = {\"name\": \"出典名\", \"orig\": \"元ファイル名\", \"path\": \"格納先\"}     # 格納先一覧(エクセル)の列名\n\n\ndef nf(s):\n    import unicodedata\n    return unicodedata.normalize(\"NFKC\", s or \"\").strip()\n\n\ndef loc_table(*results):\n    \"\"\"格納先一覧の検索結果(エクセルの 1 行 = 1 件。「\"列名\":\"値\";\"列名\":\"値\"」の形)から、資料名 → (元ファイル名, 格納先) の表を作る\"\"\"\n    table = {}\n    for res in results:\n        for item in res or []:\n            c = item.get(\"content\", \"\") if isinstance(item, dict) else str(item)\n            row = {k: (re.search(r'\"%s\"\\s*:\\s*\"(.*?)\"\\s*(?:;|$)' % re.escape(col), c, re.S) or [None, \"\"])[1].strip() for k, col in LOC_COLS.items()}\n            if row[\"name\"] and row[\"path\"]:\n                table[nf(row[\"name\"])] = (row[\"orig\"], row[\"path\"])\n    return table\n\n\ndef add_locations(a, srcs, table):\n    \"\"\"「参照:」の行に出ている資料のうち、格納先一覧に格納先がある資料について、参照の下に「格納先:」の行を付ける\"\"\"\n    if not table or \"参照: \" not in a:\n        return a\n    lines = a.split(\"\\n\")\n    i = max(k for k, l in enumerate(lines) if l.startswith(\"参照: \"))\n    names = sorted({s[\"src\"] for s in srcs if s[\"src\"] in lines[i]}, key=lambda n: lines[i].index(n))\n    add = []\n    for n in names:\n        if nf(n) in table:\n            orig, path = table[nf(n)]\n            add.append(\"格納先: `%s`\" % (path.rstrip(\"\\\\\") + (\"\\\\\" + orig if orig else \"\")))\n    return \"\\n\".join(lines[:i + 1] + add + lines[i + 1:])\n\n\ndef main(text: str, meta_json: str, loc1: list = None, loc2: list = None) -> dict:\n    try:\n        meta = json.loads(meta_json or \"{}\")\n    except Exception:\n        meta = {}\n    srcs = meta.get(\"sources\", [])\n    a = clean(text)\n    a = re.sub(r\"^\\s*[#*]*\\s*【回答\\s*\\d*\\s*】[#*]*\\s*\", \"\", a).strip()     # 旧い出力形式の見出しが付いた場合は外す\n    a = fix_refs(fix_signs(a, srcs), srcs, meta.get(\"models\")) if a else fallback(srcs)\n    a = add_locations(a, srcs, loc_table(loc1, loc2))\n    return {\"answer\": a.strip()}\n"
+        code_language: python3
+        desc: 参照(資料名+ページ)を渡した資料と照合し、格納先を付ける
+        outputs:
+          answer:
+            children: null
+            type: string
+        selected: false
+        title: 回答整形
+        type: code
+        variables:
+        - value_selector:
+          - '1030'
+          - text
+          variable: text
+        - value_selector:
+          - '1020'
+          - meta_json
+          variable: meta_json
+      height: 96
+      id: '1040'
+      position:
+        x: 2440
+        y: 300
+      positionAbsolute:
+        x: 2440
+        y: 300
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        answer: '{{#1040.answer#}}'
+        desc: ''
+        selected: false
+        title: 回答
+        type: answer
+        variables: []
+      height: 102
+      id: '1050'
+      position:
+        x: 2740
+        y: 300
+      positionAbsolute:
+        x: 2740
+        y: 300
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    viewport:
+      x: 0
+      y: 0
+      zoom: 0.5
+  rag_pipeline_variables: []
